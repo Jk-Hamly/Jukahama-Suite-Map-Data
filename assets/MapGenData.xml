@@ -1,0 +1,7 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <Script file="Root.lua"/>
+  <Script file="Data_azeroth.lua"/>
+  <Script file="Data_emeralddream.lua"/>
+  <Script file="Data_kalimdor.lua"/>
+  <Script file="Dungeons.lua"/>
+</Ui>
