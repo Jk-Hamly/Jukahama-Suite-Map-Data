@@ -1,0 +1,15 @@
+Jukahama Suite - Map Data
+
+This addon holds data only; none of it is under the MIT License that covers the
+Jukahama Suite's code (https://github.com/Jk-Hamly/Jukahama-Suite).
+
+- Places.lua: generated from forever-db
+  (https://github.com/foreverfraddons/forever-db) and cMaNGOS classic-db
+  (https://github.com/cmangos/classic-db), and so under the GNU General Public
+  License v3.0 (https://www.gnu.org/licenses/gpl-3.0.html).
+- assets: map images and zone data rendered by MapGen from World of Warcraft:
+  Forever's client files, which belong to Blizzard Entertainment, Inc. They are
+  not licensed by this project.
+
+World of Warcraft is a trademark of Blizzard Entertainment, Inc. This project
+is not affiliated with or endorsed by Blizzard Entertainment.
