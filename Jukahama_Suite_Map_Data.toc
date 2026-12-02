@@ -2,7 +2,7 @@
 ## Title: Jukahama Suite - Map Data
 ## IconTexture: Interface\Icons\INV_Misc_Gear_01
 ## Notes: The Jukahama map's images and zone data (MapGen), and its townsfolk (forever-db, GPL-3).
-## Version: 0.1.5
+## Version: 0.1.6
 ## Group: Jukahama_Suite_Core
 
 assets/MapGenData.xml
