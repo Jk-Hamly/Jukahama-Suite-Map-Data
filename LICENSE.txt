@@ -1,7 +1,8 @@
 Jukahama Suite - Map Data
 
 This addon holds data only; none of it is under the MIT License that covers the
-Jukahama Suite's code (https://github.com/Jk-Hamly/Jukahama-Suite).
+Jukahama Suite's code (the Map module's: https://github.com/Jk-Hamly/Jukahama-Suite-Map).
+This addon's repository: https://github.com/Jk-Hamly/Jukahama-Suite-Map-Data
 
 - Places.lua: generated from forever-db
   (https://github.com/foreverfraddons/forever-db) and cMaNGOS classic-db
