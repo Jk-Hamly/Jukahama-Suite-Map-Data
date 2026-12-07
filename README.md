@@ -42,8 +42,10 @@ data that uses them.
   townsfolk, vendors and their stock, mailboxes, dungeon entrances, and the boats and zeppelins
   with their routes.
 - **Data from [ForeverDB.net](https://foreverdb.net)** (GPL-3.0): the Warband Journal's dungeon
-  and raid bosses and what each drops, with drop chances from players' kills in WoW Forever
-  (Classic's from cMaNGOS classic-db where Forever has none).
+  and raid bosses and what each drops, and each instance's own trash drops, with drop chances
+  from players' kills in WoW Forever
+  (Classic's from cMaNGOS classic-db where Forever has none), and each instance's quests and
+  attunements.
 - **[cMaNGOS classic-db](https://github.com/cmangos/classic-db)** (GPL-3.0): what each NPC does,
   vendors' stock, dungeons' levels, where instance entrances lead and where bosses stand.
 - **WoW Forever and WoW Classic client tables** (from [wago.tools](https://wago.tools);
