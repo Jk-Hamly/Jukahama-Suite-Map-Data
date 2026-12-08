@@ -11009,7 +11009,6 @@ MapGenData.maps["kalimdor"] = {
   [17145]={"Cradle of Tranquility",616,616},
   [17223]={"Camp Gev'rek",215,215},
  },
- id=1,
  atlas={
   east=0.0,
   south=0.0,

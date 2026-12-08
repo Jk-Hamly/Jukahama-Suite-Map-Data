@@ -9310,7 +9310,6 @@ MapGenData.maps["azeroth"] = {
   [17780]={"Krol'dok Stronghold",16591,16591},
   [17847]={"Twilight Hollow",16591,16591},
  },
- id=0,
  atlas={
   east=29866.666666666668,
   south=-6400.0,

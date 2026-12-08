@@ -39,22 +39,28 @@ data that uses them.
 - **AI-generated art**: the Alliance and Horde wax seals on the work order page, made for the
   suite (not covered by the code's MIT License).
 - **[forever-db](https://github.com/foreverfraddons/forever-db)** (GPL-3.0): WoW Forever's
-  townsfolk, vendors and their stock, mailboxes, dungeon entrances, and the boats and zeppelins
-  with their routes.
+  townsfolk, vendors and their stock, mailboxes, dungeon entrances, the boats and zeppelins
+  with their routes, the boss drops of the WoW Forever dungeons ForeverDB.net has no data on yet,
+  and the drop chances ForeverDB.net gives none for.
 - **Data from [ForeverDB.net](https://foreverdb.net)** (GPL-3.0): the Warband Journal's dungeon
   and raid bosses and what each drops, and each instance's own trash drops, with drop chances
   from players' kills in WoW Forever
   (Classic's from cMaNGOS classic-db where Forever has none), and each instance's quests and
   attunements.
 - **[cMaNGOS classic-db](https://github.com/cmangos/classic-db)** (GPL-3.0): what each NPC does,
-  vendors' stock, dungeons' levels, where instance entrances lead and where bosses stand.
+  vendors' stock, dungeons' levels, where instance entrances lead, where bosses and rare mobs
+  stand, and the drops of rare mobs ForeverDB.net has no entry for.
 - **WoW Forever and WoW Classic client tables** (from [wago.tools](https://wago.tools);
   Blizzard Entertainment's game data): where each instance portal stands, so every door of an
   instance has its own entrance, every recipe a work order can ask for, with its materials, and
   the flight masters the map finds the player from inside instances.
 - **[Dungeon Journal](https://www.curseforge.com/wow/addons/dungeonjournal)** by Exehn: the idea of
-  finding the player inside instances from the game's navigation distances to flight masters.
-  The map's way of doing it is written anew, with none of its code.
+  finding the player inside instances from the game's navigation distances to flight masters
+  (the map's way of doing it is written anew, with none of its code), and the Warband Journal's
+  bosses, loot item IDs and quest IDs of the WoW Forever dungeons ForeverDB.net has no data on
+  yet (Drowned City, Blackmaw Hold, Alcaz Prison, Shaper's Terrace, Krol'dok Stronghold), and
+  those dungeons' boss positions on the map, estimated from its maps: game facts only, none of
+  its text or art. It states no licence.
 
 Through forever-db:
 
