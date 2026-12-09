@@ -28,6 +28,24 @@ Everything here is produced by MapGen; don't edit the files by hand, because the
 > - Caves (`underground`) exist **only at level 0**. At levels 1 and 2 the cave map view is the dimmed surface.
 > - Picking a level by zoom: use the nearest level on a log scale (section 4), not "the next level is double".
 
+> **Changed on 2026-12-09: smaller textures, same levels.** The data shrank from about 1.6 GB to about 0.6 GB, at
+> some loss of sharpness. Nothing in the Lua data changed: the same levels, tile grid, `size` values and file names.
+>
+> | Textures | Before | Now |
+> |---|---|---|
+> | World `surface`, level 0 | 512 × 512 DXT1 | **256 × 256** DXT1, drawn over the same 512 px tile |
+> | World `underground`, level 0 | 128 × 128 DXT5 | **64 × 64** DXT1 with 1-bit alpha, drawn over the same 128 px piece |
+> | World `underground`, other levels | 128 × 128 DXT5 | 128 × 128 **DXT1 with 1-bit alpha** |
+> | Dungeon floors, level -1 | 128 × 128 DXT5 | **64 × 64** DXT1 with 1-bit alpha, drawn over the same 128 px piece |
+> | Dungeon floors, level 0 | 128 × 128 DXT5 | 128 × 128 **DXT1 with 1-bit alpha** |
+>
+> - Size every tile and piece from the layer's `size` (or `dun.size`) and the level's `ypp`, as `DrawLayer` does
+>   (section 4), never from the texture's own pixel size; the game stretches the smaller textures to fit.
+> - 1-bit alpha: each pixel is fully drawn or fully transparent, so cave and floor edges are hard (no soft fade).
+>   Keep the same blend mode; no code change is needed. If a faint dark fringe shows along those edges when zoomed
+>   in, that is the game's filtering of the transparent pixels; report it.
+> - Details: section 5.
+
 > **Not shipped (2026-12-08):** the navigation network (`MapGenData.navigation`, `Navigation.lua`) is no longer in
 > the data. Section 6c describes it for when it returns; until then `MapGenData.navigation` is nil.
 
@@ -155,7 +173,7 @@ The Lua data is about 1.2 MB and is loaded at login. The textures are loaded onl
 | Layer | `size` (px) | Format | Content |
 |---|---|---|---|
 | `surface` | 512 | BLP2 DXT1, opaque | Terrain colour, hillshade, contours and cliffs, water, roads, clouds over unfinished areas |
-| `underground` | 128 | BLP2 DXT5, transparent | Caves and mines; level 0 only |
+| `underground` | 128 | BLP2 DXT1 with 1-bit alpha, transparent | Caves and mines; level 0 only |
 
 - `map.layers[name].tiles[L]["x_y"] == true` means the texture exists.
 - For `surface` only: if a tile is missing, look in `map.layers.surface.fill[L]["x_y"]`. That is `{r, g, b}` (0–255), a tile of one flat colour, almost always open sea. Draw it with `SetColorTexture(r/255, g/255, b/255)`, or skip it when it equals `MapGenData.atlas.sea` and your background is that colour. If neither table has the key, nothing is there and the sea background shows.
@@ -364,9 +382,10 @@ Notes:
 
 ## 5. Texture facts
 
-- **Format:** BLP2. `surface` is DXT1 without alpha, 512 × 512. `underground` is DXT5, 128 × 128. Every texture has its full mipmap chain down to 1 × 1: 10 levels for surface tiles, 8 for the 128 px pieces.
-- **Size per texture:** surface about 176 KB; underground pieces about 23 KB each.
-- **Total:** about 1.5 GB for both continents, 30,500 files.
+- **Format:** BLP2. `surface` is DXT1 without alpha, 512 × 512. `underground` and the dungeon floors are DXT1 with 1-bit alpha (each pixel fully drawn or fully transparent), 128 × 128. Every texture has its full mipmap chain down to 1 × 1.
+- **Smaller textures at the finest level (2026-12-09):** world level 0 and dungeon level -1 are stored at half width and height (surface 256 × 256, pieces 64 × 64) and drawn stretched over the same tile. The levels, tile grid, `size` and file names are unchanged, so code that sizes each tile from `size` and the level (as `DrawLayer` does with `SetSize(s * k, s * k)`) needs no change. Never size a tile from its texture's own pixel size.
+- **Size per texture:** surface about 176 KB (44 KB at level 0); underground pieces about 11 KB (3 KB at level 0).
+- **Total:** about 0.6 GB for both continents and the dungeons (was 1.6 GB before 2026-12-09).
 - **Mip chain:** the first version shipped only one mipmap. Zoomed out past the coarsest level the game then drew garbage, because it samples the smaller copies. Since 2026-11-25 every texture carries the full chain (about 6.5% more size); no addon change is needed.
 
 ---
@@ -454,7 +473,7 @@ Report: the dungeon, where you stood, and the output of each `/dump`.
 | `dun.name`, `dun.kind` | Display name; `"dungeon"` or `"raid"` |
 | `dun.H` | 17066.666…, as `map.H` |
 | `dun.levels[L]` | `L` = -1 (0.26 yd/px) and 0 (0.52 yd/px), since 2026-12-06: `ypp`. There is no coarser level; draw level 0 smaller when zoomed out (the textures carry their mipmaps), level -1 when zoomed in |
-| `dun.size` | Piece size in pixels: 128 |
+| `dun.size` | Piece size in level pixels: 128 (the level -1 textures are 64 × 64, drawn stretched over it) |
 | `dun.texture` | `string.format` pattern: floor number, level, x, y; prefix it with `MapGenData.root` |
 | `dun.floors[k]` | Floor `k` (lowest first within each wing; floors the map maker marked not correct are left out and the rest numbered 1..n): `name` (the floor's name, only when the map maker gave one: show it in the floor picker instead of "Floor k"), `wing`, `z_min`, `z_max` (world height range in yards), `tiles[L]["x_y"] = true` (its pieces), `labels` (room names from the game, `{name, x, y}` in world yards; only on floors that have named rooms; draw them as text at that position, like zone labels) |
 | `dun.wings[w]` | Wing `w`: `floors` = its floor numbers (lowest first), `reached` (always true now; kept for older data), `name` = the wing's name when the map maker gave one (else nil). Wings are parts of the instance players can't walk between (Scarlet Monastery's four), parts split by a wing border the map maker set (Upper and Lower Blackrock Spire), or as the map maker drew them; most instances have one. Since 2026-12-07 also (each only when known): `key` (a stable short name, e.g. `"graveyard"`), `lfg` (the wing's dungeon-finder ID), `entrances` = `{x, y, z, floor}` where players appear when zoning into this wing (the server's zone-in points for the classic instances; for the WoW Forever instances, where the instance's exit portal stands, a few yards behind the spot players appear on), `links` = `{x, y, z, to, floor, to_floor}` where this wing joins wing `to` (a door or stair between two parts of one instance; `floor` on this side, `to_floor` on the other), `subzones` = the room names on its floors (the game's subzone text) |
@@ -469,7 +488,7 @@ Coordinates are the continents' formula with no atlas shift: level pixel `x = (d
 - Give the dungeon map its own camera (centre in yards, `yps` as for the world map). On opening, fit it to the floor:
   take the smallest and largest `x` and `y` of `floor.tiles[0]`; the floor spans level-0 pixels `x0*128` to
   `(x1+1)*128` (and the same for `y`). Multiply by `dun.levels[0].ypp` to get yards.
-- Fill the frame with parchment, `{226, 214, 180}`. The pieces are DXT5 with transparency: only what players can
+- Fill the frame with parchment, `{226, 214, 180}`. The pieces are DXT1 with 1-bit transparency (hard edges): only what players can
   reach is drawn (opaque, with a dark wall line along its edge); everything else is transparent so the parchment
   shows.
 - Pick the level with `PickLevel(dun, yps)` (section 4); it works on `dun.levels` as it does on `map.levels`.

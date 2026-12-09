@@ -40,7 +40,9 @@ It defines the global table `MapGenData`:
   (`SetVertexColor(0.35, 0.35, 0.35)`), then underground. Zone borders are not drawn (no `borders` layer since
   2026-11-28); zone names come from the zone lookup below.
 - Create textures only for tiles on screen and release them off screen: level 0 of a continent is thousands of tiles.
-- Format: BLP2, DXT1 (surface) and DXT5 (underground), full mipmap chain down to 1 x 1.
+- Format: BLP2, DXT1 (surface, opaque) and DXT1 with 1-bit alpha (underground, dungeon floors), full mipmap chain
+  down to 1 x 1. The finest level's textures (world level 0, dungeon level -1) are half the tile's size in pixels:
+  always size a tile from `size` and the level, never from its texture, and let the game stretch it.
 
 ## Zones
 - `map.zones`: `chunk_yd` (33.33 yd), `origin_chunk` {col, row}, `size` {cols, rows}, `rle` = {AreaTable ID, run
